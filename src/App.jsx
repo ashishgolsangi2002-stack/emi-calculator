@@ -53,3 +53,5 @@ required
     </main>
   )
 }
+
+export default App
