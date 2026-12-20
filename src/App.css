@@ -29,3 +29,26 @@ input{
   border-radius: 6px;
   font-size: 1rem;
 }
+
+button{
+  margin-top: 16px;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #204c88;
+  color:white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover{
+  background:#163866;
+}
+
+.result{
+  margin-top: 16px;
+  padding:14px;
+  background: #edf4ff;
+  border-radius: 6px;
+  font-weight: bold;
+}
