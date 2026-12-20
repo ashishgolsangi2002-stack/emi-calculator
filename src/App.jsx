@@ -48,10 +48,47 @@ onChange={(event)=> {
 }}
 required
 />
-
+<label htmlFor="rate">Annual interest rate (%)</label>
+<input
+id="rate"
+type="number"
+min="0"
+step="any"
+value={rate}
+onChange={(event)=>{
+  setAmount(event.target.value)
+  setEmi(null)
+}}
+required
+/>
+<label htmlFor="tenure"> Tenure(months)</label>
+<input
+id="tenure"
+type="number"
+min="1"
+step="1"
+value={tenure}
+onChange={(event)=>{
+  setTenure(event.target.value)
+  setEmi(null)
+}}
+required
+/>
+<button type="submit"> Calculate EMI </button>
       </form>
+{emi !== null &&(
+  <div className="result" aria-live="polite">
+    Monthly EMI:{''}
+    {new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      minimumFractionDigits: 2,
+    }).format(emi)}
+  </div>
+)}
+
     </main>
   )
 }
 
-export default App //
+export default App 
