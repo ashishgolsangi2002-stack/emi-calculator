@@ -53,10 +53,10 @@ required
 id="rate"
 type="number"
 min="0"
-step="100"
+step="any"
 value={rate}
 onChange={(event)=>{
-  setAmount(event.target.value)
+  setRate(event.target.value)
   setEmi(null)
 }}
 required
@@ -66,7 +66,7 @@ required
 id="tenure"
 type="number"
 min="1"
-step="1200"
+step="1"
 value={tenure}
 onChange={(event)=>{
   setTenure(event.target.value)
@@ -79,7 +79,7 @@ required
 
 {emi !== null &&(
   <div className="result" aria-live="polite">
-    Monthly EMI: ₹{emi.toLocaleString('en-In',{
+    Monthly EMI: ₹{emi.toLocaleString('en-IN',{
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     })}
