@@ -22,7 +22,7 @@ function App(){
     }
     else{
       const factor= Math.pow(1+monthlyRate, months)
-      montlyEmi= (principal*monthlyRate*factor)/(factor-1)
+      monthlyEmi= (principal*monthlyRate*factor)/(factor-1)
     }
 
     setEmi(monthlyEmi)
@@ -53,7 +53,7 @@ required
 id="rate"
 type="number"
 min="0"
-step="any"
+step="100"
 value={rate}
 onChange={(event)=>{
   setAmount(event.target.value)
@@ -66,7 +66,7 @@ required
 id="tenure"
 type="number"
 min="1"
-step="1"
+step="1200"
 value={tenure}
 onChange={(event)=>{
   setTenure(event.target.value)
@@ -76,14 +76,13 @@ required
 />
 <button type="submit"> Calculate EMI </button>
       </form>
+
 {emi !== null &&(
   <div className="result" aria-live="polite">
-    Monthly EMI:{''}
-    {new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
+    Monthly EMI: ₹{emi.toLocaleString('en-In',{
       minimumFractionDigits: 2,
-    }).format(emi)}
+      maximumFractionDigits: 2
+    })}
   </div>
 )}
 
