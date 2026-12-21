@@ -1,16 +1,44 @@
-# React + Vite
+# EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite web application for calculating the monthly Equated Monthly Installment (EMI) from a loan amount, annual interest rate, and tenure. Built for the Credit Samadhaan Stage 2 Software Development Intern task.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Inputs for loan amount (₹), annual interest rate (%), and loan tenure in months
+- Calculates the monthly EMI using the reducing-balance formula
+- Handles 0% interest and uses required fields with browser input validation
 
-## React Compiler
+## EMI Formula
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+For a positive monthly interest rate:
 
-## Expanding the ESLint configuration
+$$
+\text{EMI} = \frac{P \times r \times (1+r)^n}{(1+r)^n - 1}
+$$
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Where:
+
+- $P$ is the principal loan amount
+- $r$ is the monthly interest rate (annual rate ÷ 12 ÷ 100)
+- $n$ is the number of monthly installments
+
+When $r = 0$, EMI is $P \div n$.
+
+## Tech Stack
+
+- React
+- Vite
+- ESLint
+
+## Run Locally
+
+1. Install [Node.js](https://nodejs.org/).
+2. Clone this repository and open its directory in a terminal.
+3. Install dependencies and start the development server:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+4. Open the local URL printed by Vite, usually `http://localhost:5173`.
