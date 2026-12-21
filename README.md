@@ -1,16 +1,25 @@
-# React + Vite
+EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite web application built for the Credit Samadhaan Stage 2 Software Development Intern task. It calculates the monthly Equated Monthly Installment (EMI) from loan amount, annual interest rate, and tenure.
 
-Currently, two official plugins are available:
+Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+• Inputs for loan amount (₹), annual interest rate (%), and loan tenure
+• Instant monthly EMI calculation using the reducing-balance formula
+• Handles 0% interest rate and empty or invalid inputs cleanly without NaN or Infinity
 
-## React Compiler
+EMI Formula
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+\(\text{EMI}=\frac{P\times r\times (1+r)^{n}}{(1+r)^{n}-1}\)
+• \(P\): Principal loan amount
+• \(r\): Monthly interest rate (\(\text{annual rate} \div 12 \div 100\))
+• \(n\): Total number of monthly installments
+When \(r = 0\), the monthly EMI falls back to \(P \div n\).
 
-## Expanding the ESLint configuration
+Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+• React
+• Vite
+• ESLint
+
+
